@@ -1,3 +1,5 @@
+**THIS IS AI GENERATED SORRY!!! I DID NOT WRITE THIS I WAS HAVING GITHUB TROUBLES HAHA I'LL ERASE IT LATER WITH A BETTER README
+
 # DB Project starter map
 
 This source tree separates the project into the same areas as the team plan.

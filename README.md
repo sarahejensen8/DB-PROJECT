@@ -43,7 +43,7 @@ General plan (We can change this if need be):
     - Delete
   
 
-===================================================
+# ===================================================
 
 **THIS IS AI GENERATED SORRY!!! I DID NOT WRITE THIS I WAS HAVING GITHUB TROUBLES HAHA 
 Leaving it here though just in case it's helpful!!

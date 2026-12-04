@@ -1,0 +1,7 @@
+# Java compiler output
+out/
+build/
+*.class
+
+# Local database files created while running the program
+data/

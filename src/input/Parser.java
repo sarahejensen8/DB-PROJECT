@@ -7,6 +7,7 @@ import operations.CreateDatabaseCommand;
 import operations.CreateTableCommand;
 import operations.Describe;
 import operations.Exit;
+import operations.Insert;
 import operations.Use;
 
 import java.util.ArrayList;
@@ -34,6 +35,8 @@ public class Parser {
             command = new Use(expectIdentifier("database name"));
         } else if (match("DESCRIBE")) {
             command = new Describe(expectIdentifier("table name"));
+        } else if (match("INSERT")) {
+            command = parseInsert();
         } else if (match("EXIT")) {
             command = new Exit();
         } else {
@@ -42,6 +45,46 @@ public class Parser {
         expect(";");
         if (!isAtEnd()) throw error("Unexpected text after semicolon");
         return command;
+    }
+
+    private Command parseInsert() {
+        String tableName = expectIdentifier("table name after INSERT");
+        expectKeyword("VALUES");
+        expect("(");
+
+        List<Object> values = new ArrayList<Object>();
+        values.add(parseConstant());
+        while (match(",")) values.add(parseConstant());
+        expect(")");
+        return new Insert(tableName, values);
+    }
+
+    private Object parseConstant() {
+        Token token = advance();
+        if (token.kind == Token.Kind.STRING) return token.text;
+        if (token.kind != Token.Kind.NUMBER) {
+            throw error("Expected an integer, float, or quoted text value");
+        }
+
+        try {
+            int decimalPoint = token.text.indexOf('.');
+            if (decimalPoint < 0) return Integer.valueOf(token.text);
+
+            // The assignment's Float form allows one or two digits after the decimal point.
+            String wholePart = token.text.substring(0, decimalPoint);
+            String fractionalPart = token.text.substring(decimalPoint + 1);
+            if (fractionalPart.length() < 1 || fractionalPart.length() > 2) {
+                throw error("Float values must have one or two digits after the decimal point");
+            }
+            Integer.parseInt(wholePart); // Also enforces the assignment's 32-bit integer range.
+            Float value = Float.valueOf(token.text);
+            if (Float.isNaN(value.floatValue()) || Float.isInfinite(value.floatValue())) {
+                throw error("Float value is outside the supported range");
+            }
+            return value;
+        } catch (NumberFormatException e) {
+            throw error("Numeric value is outside the supported range: " + token.text);
+        }
     }
 
     private TableSchema parseTableDefinition() {
@@ -80,4 +123,3 @@ public class Parser {
     private boolean isAtEnd() { return peek().kind == Token.Kind.END; }
     private IllegalArgumentException error(String message) { return new IllegalArgumentException(message); }
 }
-

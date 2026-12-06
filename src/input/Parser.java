@@ -5,9 +5,9 @@ import model.TableSchema;
 import operations.Command;
 import operations.CreateDatabaseCommand;
 import operations.CreateTableCommand;
-import operations.DescribeCommand;
-import operations.ExitCommand;
-import operations.UseDatabaseCommand;
+import operations.Describe;
+import operations.Exit;
+import operations.Use;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,11 +31,11 @@ public class Parser {
                 throw error("Expected DATABASE or TABLE after CREATE");
             }
         } else if (match("USE")) {
-            command = new UseDatabaseCommand(expectIdentifier("database name"));
+            command = new Use(expectIdentifier("database name"));
         } else if (match("DESCRIBE")) {
-            command = new DescribeCommand(expectIdentifier("table name"));
+            command = new Describe(expectIdentifier("table name"));
         } else if (match("EXIT")) {
-            command = new ExitCommand();
+            command = new Exit();
         } else {
             throw error("Unsupported command: " + peek().text);
         }
@@ -80,3 +80,4 @@ public class Parser {
     private boolean isAtEnd() { return peek().kind == Token.Kind.END; }
     private IllegalArgumentException error(String message) { return new IllegalArgumentException(message); }
 }
+

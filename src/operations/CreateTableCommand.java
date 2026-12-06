@@ -1,3 +1,4 @@
+//CREATE __ COMMAND
 package operations;
 
 import model.TableSchema;

@@ -14,6 +14,9 @@ import java.util.Locale;
  * A small persistent binary search tree from primary-key values to table-file offsets.
  * Keys are written in preorder so loading them in that order rebuilds the same BST.
  */
+
+//TODO: Very AI Generated for times sake, apologies!
+
 public final class BinarySearchTreeIndex {
     private static final int FILE_MAGIC = 0x42535449; // "BSTI"
     private static final int FILE_VERSION = 1;

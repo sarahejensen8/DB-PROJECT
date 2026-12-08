@@ -72,8 +72,8 @@ public class DatabaseEngine {
         }
     }
 
-     //Checks to validate/appends one row. For keyed tables, the BST stores the row's byte offset in the .tbl file
-     // so a key lookup can go straight to it
+    // ==================== INSERT ====================
+    // Validates a row, appends it to the table, and updates the separate BST index.
     public void insert(String tableName, List<Object> values) throws IOException {
         requireDatabase();
         Path tableFile = tablePath(tableName);
@@ -122,7 +122,27 @@ public class DatabaseEngine {
             }
         }
     }
+    // ================== END INSERT ===================
+    //SELECT============================================
+    
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    // ============ PRIMARY-KEY LOOKUP / READ ===========
     //Looks up a primary key in the BST and returns its record's table-file offset
     public Long findPrimaryKeyOffset(String tableName, Object key) throws IOException {
         requireDatabase();
@@ -147,6 +167,7 @@ public class DatabaseEngine {
             return readRecord(table, schema);
         }
     }
+    // ========== END PRIMARY-KEY LOOKUP / READ =========
 
     private void validateSchema(TableSchema schema) {
         if (schema == null || schema.name == null) throw new IllegalArgumentException("Table schema is required");
@@ -217,6 +238,8 @@ public class DatabaseEngine {
         }
     }
 
+    // ================= TUPLE I/O HELPERS ==============
+    // INSERT uses this to encode values after validation.
     private void writeRecord(RandomAccessFile table, TableSchema schema, List<Object> values) throws IOException {
         for (int i = 0; i < schema.columns.size(); i++) {
             String type = schema.columns.get(i).type.toUpperCase(Locale.ROOT);
@@ -238,6 +261,7 @@ public class DatabaseEngine {
         return values;
     }
 
+    // =============== VALUE VALIDATION =================
     /** Enforces each column's domain and returns the exact value type stored on disk. */
     private Object validateValue(ColumnDefinition column, Object value) {
         if (value == null) throw new IllegalArgumentException("NULL values are not supported");
@@ -266,6 +290,7 @@ public class DatabaseEngine {
         }
         throw new IllegalArgumentException("Unsupported column type: " + column.type);
     }
+    // ============= END VALUE VALIDATION ===============
 
     private int typeCode(String type) {
         if (type == null) throw new IllegalArgumentException("Column type is required");

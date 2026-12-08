@@ -27,7 +27,7 @@ public class Lexer {
         if (Character.isLetter(c) || c == '_') {
             while (current < source.length()) {
                 char n = source.charAt(current);
-                if (!Character.isLetterOrDigit(n) && n != '_') break;
+                if (!Character.isLetterOrDigit(n) && n != '_' && n != '.' && n != '/' && n != '-') break;
                 current++;
             }
             add(Token.Kind.WORD); return;

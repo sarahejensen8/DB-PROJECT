@@ -5,6 +5,7 @@ import storage.DatabaseEngine;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.PrintStream;
 
 /** Reads complete semicolon-terminated commands, including multi-line input. */
 public class CommandReader {
@@ -12,10 +13,16 @@ public class CommandReader {
     private final DatabaseEngine database;
     private final StringBuilder pending = new StringBuilder();
     private boolean exited;
+    private final PrintStream output;
 
     public CommandReader(BufferedReader input, DatabaseEngine database) {
+        this(input, database, System.out);
+    }
+
+    public CommandReader(BufferedReader input, DatabaseEngine database, PrintStream output) {
         this.input = input;
         this.database = database;
+        this.output = output;
     }
 
     public void run() throws IOException {
@@ -29,8 +36,12 @@ public class CommandReader {
             if (!exited && pending.length() > 0) pending.append('\n');
         }
         if (!exited && pending.toString().trim().length() > 0) {
-            System.out.println("Error: command is missing a terminating semicolon.");
+            output.println("Error: command is missing a terminating semicolon.");
         }
+    }
+
+    public boolean isExited() {
+        return exited;
     }
 
     private void executePending() {
@@ -40,9 +51,9 @@ public class CommandReader {
             Command command = new Parser(commandText).parseCommand();
             exited = command.execute(database);
         } catch (IllegalArgumentException | IllegalStateException e) {
-            System.out.println("Error: " + e.getMessage());
+            output.println("Error: " + e.getMessage());
         } catch (IOException e) {
-            System.out.println("I/O error: " + e.getMessage());
+            output.println("I/O error: " + e.getMessage());
         }
     }
 

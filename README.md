@@ -64,21 +64,27 @@ src/
 
 ## Current status
 
-**Implemented in this starter**
-- [x] Read commands that end in semicolons, including multi-line commands.
-- [x] Tokenize words, numeric literals, quoted strings, punctuation, and comparison operators.
-- [x] Parse and run `CREATE DATABASE`, `USE`, `CREATE TABLE`, `DESCRIBE table`, and `EXIT`.
-- [x] Save a simple table schema and create placeholder `.data` and `.index` files.
-- [x] Report syntax and I/O errors and continue reading commands.
+**Implemented**
+- Read semicolon-terminated commands, including multi-line input.
+- Tokenize and recursively parse the supported command grammar.
+- Create/use databases and create, describe, rename, and delete tables.
+- Insert, update, and delete rows with domain and primary-key checks.
+- Select columns from one or more tables with `WHERE`, comparisons, `AND`, and `OR`.
+- Persist each table and its separate BST primary-key index.
+- Build tables from query results with `LET`.
+- Run `INPUT` scripts with optional `OUTPUT` redirection.
+- Run the graduate aggregates `COUNT(*)`, `MIN`, `MAX`, and `AVERAGE`.
 
-**Still to implement**
-- [ ] `INSERT` and record encoding/decoding.
-- [ ] Persistent BST index with record offsets, search, in-order traversal, and reload.
-- [ ] Type/domain, primary-key uniqueness, and entity-integrity checks.
-- [ ] `SELECT`, `WHERE`, comparisons, joins, and result formatting.
-- [ ] `UPDATE`, `DELETE`, `RENAME`, and `LET`.
-- [ ] `DESCRIBE ALL`, `INPUT` command/file output, and aggregates if required.
-- [ ] Full run against the supplied test data and submission output files.
+The project has been compiled and exercised with representative command scripts.
+It still needs validation against the instructor's complete test data before it
+can be claimed to meet every rubric case.
+
+**Current grammar limits**
+- Identifiers begin with a letter and contain up to 20 letters/digits.
+- Stored `TEXT` values support up to 100 characters. String constants in
+  conditions and `UPDATE` assignments are limited to 30 characters.
+- `CREATE TABLE` allows a primary key only on its first attribute. `LET` may
+  designate any selected attribute as the result table's key.
 
 ## Build and run
 

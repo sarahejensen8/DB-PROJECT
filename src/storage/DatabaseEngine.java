@@ -73,6 +73,126 @@ public class DatabaseEngine {
         }
     }
 
+    public void describeAll() throws IOException {
+        requireDatabase();
+        try (java.util.stream.Stream<Path> files = Files.list(currentDatabase)
+                .filter(path -> path.getFileName().toString().endsWith(".tbl"))) {
+            java.util.Iterator<Path> iterator = files.iterator();
+            boolean found = false;
+            java.util.ArrayList<String> names = new java.util.ArrayList<String>();
+            while (iterator.hasNext()) names.add(iterator.next().getFileName().toString());
+            Collections.sort(names);
+            for (int i = 0; i < names.size(); i++) {
+                String name = names.get(i).substring(0, names.get(i).length() - 4);
+                describe(name);
+                found = true;
+            }
+            if (!found) System.out.println("No tables found");
+        }
+    }
+
+    public void renameTable(String tableName, List<String> attributeNames) throws IOException {
+        requireDatabase();
+        Path tableFile = tablePath(tableName);
+        Path indexFile = indexPath(tableName);
+        if (!Files.exists(tableFile)) throw new IllegalStateException("Table does not exist: " + tableName);
+        TableSchema oldSchema = tableStorage.readSchema(tableFile);
+        if (attributeNames == null || attributeNames.size() != oldSchema.columns.size()) {
+            throw new IllegalArgumentException("The attribute list must have "
+                    + oldSchema.columns.size() + " names");
+        }
+
+        List<ColumnDefinition> columns = new ArrayList<ColumnDefinition>();
+        java.util.HashSet<String> names = new java.util.HashSet<String>();
+        for (int i = 0; i < attributeNames.size(); i++) {
+            String name = attributeNames.get(i);
+            if (!name.matches("[A-Za-z][A-Za-z0-9]{0,19}")) {
+                throw new IllegalArgumentException("Invalid identifier: " + name);
+            }
+            if (!names.add(name.toLowerCase(Locale.ROOT))) {
+                throw new IllegalArgumentException("Duplicate column name: " + name);
+            }
+            ColumnDefinition old = oldSchema.columns.get(i);
+            columns.add(new ColumnDefinition(name, old.type, old.primaryKey));
+        }
+        TableSchema newSchema = new TableSchema(oldSchema.name, columns);
+
+        List<Object[]> rows = readAllRows(tableFile, oldSchema);
+        rewriteTable(tableFile, indexFile, newSchema, rows);
+    }
+
+    public int update(String tableName, List<model.UpdateAssignment> assignments,
+                      List<SelectCondition> conditions) throws IOException {
+        requireDatabase();
+        Path tableFile = tablePath(tableName);
+        Path indexFile = indexPath(tableName);
+        if (!Files.exists(tableFile)) throw new IllegalStateException("Table does not exist: " + tableName);
+        TableSchema schema = tableStorage.readSchema(tableFile);
+
+        java.util.HashMap<String, Object> updates = new java.util.HashMap<String, Object>();
+        java.util.HashSet<String> updateNames = new java.util.HashSet<String>();
+        for (model.UpdateAssignment assignment : assignments) {
+            ColumnDefinition column = findColumn(schema, assignment.attributeName);
+            if (!updateNames.add(column.name.toLowerCase(Locale.ROOT))) {
+                throw new IllegalArgumentException("Duplicate UPDATE column: " + column.name);
+            }
+            updates.put(column.name.toLowerCase(Locale.ROOT),
+                    tableStorage.validateValue(column, assignment.value));
+        }
+
+        List<TableSchema> schemas = java.util.Collections.singletonList(schema);
+        List<ColumnRef> allColumns = buildColumnRefs(schemas);
+        validateConditions(allColumns, conditions);
+        List<Object[]> rows = readAllRows(tableFile, schema);
+        List<Object[]> updatedRows = new ArrayList<Object[]>();
+        int count = 0;
+        for (Object[] row : rows) {
+            if (matchesConditions(row, allColumns, conditions)) {
+                count++;
+                Object[] updated = row.clone();
+                for (int i = 0; i < schema.columns.size(); i++) {
+                    ColumnDefinition column = schema.columns.get(i);
+                    String key = column.name.toLowerCase(Locale.ROOT);
+                    if (updates.containsKey(key)) updated[i] = updates.get(key);
+                }
+                updatedRows.add(updated);
+            } else {
+                updatedRows.add(row);
+            }
+        }
+        validateUniquePrimaryKeys(schema, updatedRows);
+        rewriteTable(tableFile, indexFile, schema, updatedRows);
+        return count;
+    }
+
+    public int delete(String tableName, List<SelectCondition> conditions) throws IOException {
+        requireDatabase();
+        Path tableFile = tablePath(tableName);
+        Path indexFile = indexPath(tableName);
+        if (!Files.exists(tableFile)) throw new IllegalStateException("Table does not exist: " + tableName);
+        TableSchema schema = tableStorage.readSchema(tableFile);
+
+        if (conditions == null || conditions.isEmpty()) {
+            int count = readAllRows(tableFile, schema).size();
+            Files.deleteIfExists(tableFile);
+            Files.deleteIfExists(indexFile);
+            return count;
+        }
+
+        List<TableSchema> schemas = java.util.Collections.singletonList(schema);
+        List<ColumnRef> allColumns = buildColumnRefs(schemas);
+        validateConditions(allColumns, conditions);
+        List<Object[]> rows = readAllRows(tableFile, schema);
+        List<Object[]> remaining = new ArrayList<Object[]>();
+        int count = 0;
+        for (Object[] row : rows) {
+            if (matchesConditions(row, allColumns, conditions)) count++;
+            else remaining.add(row);
+        }
+        rewriteTable(tableFile, indexFile, schema, remaining);
+        return count;
+    }
+
     //INSERT=============================================
     public void insert(String tableName, List<Object> values) throws IOException {
         requireDatabase();
@@ -101,7 +221,7 @@ public class DatabaseEngine {
         ColumnDefinition primaryKeyColumn = primaryKeyColumn(schema);
         Object primaryKey = null;
         if (primaryKeyColumn != null) {
-            primaryKey = storedValues.get(0);
+            primaryKey = storedValues.get(primaryKeyIndex(schema));
             if (index.find(primaryKey) != null) {
                 throw new IllegalArgumentException("Duplicate primary key: " + primaryKey);
             }
@@ -139,6 +259,112 @@ public class DatabaseEngine {
         QueryResult result = select(tableNames, selectedColumns,
                 Collections.<SelectCondition>emptyList());
         return result.rows;
+    }
+
+    public QueryResult aggregate(String function, String attribute,
+                                 List<String> tableNames,
+                                 List<SelectCondition> conditions) throws IOException {
+        requireDatabase();
+        String normalized = function == null ? "" : function.toUpperCase(Locale.ROOT);
+        if ("COUNT".equals(normalized)) {
+            QueryResult result = select(tableNames, java.util.Arrays.asList("*"), conditions);
+            List<Object[]> rows = new ArrayList<Object[]>();
+            rows.add(new Object[]{Integer.valueOf(result.rows.size())});
+            return new QueryResult(java.util.Arrays.asList("COUNT(*)"), rows);
+        }
+        if (!"MIN".equals(normalized) && !"MAX".equals(normalized) && !"AVERAGE".equals(normalized)) {
+            throw new IllegalArgumentException("Unsupported aggregate function: " + function);
+        }
+
+        QueryResult result = select(tableNames,
+                java.util.Arrays.asList(attribute), conditions);
+        if (result.rows.isEmpty()) return new QueryResult(
+                java.util.Arrays.asList(normalized + "(" + attribute + ")"),
+                java.util.Collections.<Object[]>emptyList());
+
+        Object aggregateValue = null;
+        for (Object[] row : result.rows) {
+            Object value = row[0];
+            if (aggregateValue == null) aggregateValue = value;
+            if ("MIN".equals(normalized) && compareValues(value, aggregateValue) < 0) {
+                aggregateValue = value;
+            } else if ("MAX".equals(normalized) && compareValues(value, aggregateValue) > 0) {
+                aggregateValue = value;
+            }
+        }
+        if ("AVERAGE".equals(normalized)) {
+            boolean allFloat = true;
+            float floatSum = 0.0f;
+            double sum = 0.0;
+            for (Object[] row : result.rows) {
+                if (!(row[0] instanceof Number)) {
+                    throw new IllegalArgumentException("AVERAGE requires a numeric attribute");
+                }
+                if (!(row[0] instanceof Float)) allFloat = false;
+                sum += ((Number) row[0]).doubleValue();
+                if (row[0] instanceof Float) floatSum += (Float) row[0];
+            }
+            aggregateValue = allFloat
+                    ? Float.valueOf(floatSum / result.rows.size())
+                    : Double.valueOf(sum / result.rows.size());
+        }
+        String outputName = normalized + "(" + attribute + ")";
+        List<Object[]> rows = new ArrayList<Object[]>();
+        rows.add(new Object[]{aggregateValue});
+        return new QueryResult(java.util.Arrays.asList(outputName), rows);
+    }
+
+    public void let(String tableName, String keyAttribute, List<String> tableNames,
+                    List<String> selectedColumns,
+                    List<SelectCondition> conditions) throws IOException {
+        requireDatabase();
+        if (tableNames == null || tableNames.isEmpty()) {
+            throw new IllegalArgumentException("LET must name at least one table");
+        }
+        if (selectedColumns == null || selectedColumns.isEmpty()) {
+            throw new IllegalArgumentException("LET SELECT must name at least one column");
+        }
+
+        List<TableSchema> schemas = new ArrayList<TableSchema>();
+        for (String name : tableNames) {
+            Path tableFile = tablePath(name);
+            if (!Files.exists(tableFile)) throw new IllegalStateException("Table does not exist: " + name);
+            schemas.add(tableStorage.readSchema(tableFile));
+        }
+        List<ColumnRef> allColumns = buildColumnRefs(schemas);
+        List<ColumnRef> selectedRefs = resolveSelectedColumns(allColumns, selectedColumns);
+
+        ColumnRef keyRef = null;
+        for (ColumnRef ref : selectedRefs) {
+            if (allColumns.get(ref.rowIndex).name.equalsIgnoreCase(keyAttribute)) {
+                keyRef = ref;
+                break;
+            }
+        }
+        if (keyRef == null) {
+            throw new IllegalArgumentException("LET key must be one of the selected attributes");
+        }
+
+        List<ColumnDefinition> columns = new ArrayList<ColumnDefinition>();
+        for (ColumnRef ref : selectedRefs) {
+            ColumnDefinition source = schemas.get(ref.tableIndex).columns.get(
+                    ref.rowIndex - columnOffset(schemas, ref.tableIndex));
+            boolean isKey = ref == keyRef;
+            columns.add(new ColumnDefinition(ref.name, source.type, isKey));
+        }
+        TableSchema resultSchema = new TableSchema(tableName, columns);
+        QueryResult result = select(tableNames, selectedColumns, conditions);
+        List<Object[]> rows = new ArrayList<Object[]>(result.rows.size());
+        for (Object[] row : result.rows) {
+            Object[] validated = new Object[row.length];
+            for (int i = 0; i < row.length; i++) {
+                validated[i] = tableStorage.validateValue(columns.get(i), row[i]);
+            }
+            rows.add(validated);
+        }
+        validateUniquePrimaryKeys(resultSchema, rows);
+        createTable(resultSchema);
+        for (Object[] row : rows) insert(tableName, java.util.Arrays.asList(row));
     }
 
     public QueryResult select(List<String> tableNames, List<String> selectedColumns,
@@ -217,6 +443,66 @@ public class DatabaseEngine {
         }
     }
 
+    private List<Object[]> readAllRows(Path tableFile, TableSchema schema) throws IOException {
+        List<Object[]> rows = new ArrayList<Object[]>();
+        try (RandomAccessFile table = new RandomAccessFile(tableFile.toFile(), "r")) {
+            tableStorage.readHeader(table);
+            while (table.getFilePointer() < table.length()) {
+                rows.add(tableStorage.readRecord(table, schema));
+            }
+        }
+        return rows;
+    }
+
+    private ColumnDefinition findColumn(TableSchema schema, String attributeName) {
+        for (ColumnDefinition column : schema.columns) {
+            if (column.name.equalsIgnoreCase(attributeName)) return column;
+        }
+        throw new IllegalArgumentException("Unknown attribute name: " + attributeName);
+    }
+
+    private void validateUniquePrimaryKeys(TableSchema schema, List<Object[]> rows) {
+        ColumnDefinition primaryKey = primaryKeyColumn(schema);
+        if (primaryKey == null) return;
+        java.util.HashSet<String> textKeys = new java.util.HashSet<String>();
+        java.util.HashSet<Integer> integerKeys = new java.util.HashSet<Integer>();
+        java.util.HashSet<Float> floatKeys = new java.util.HashSet<Float>();
+        int keyIndex = primaryKeyIndex(schema);
+        for (Object[] row : rows) {
+            Object key = row[keyIndex];
+            boolean duplicate;
+            if (key instanceof String) {
+                duplicate = !textKeys.add(((String) key).toLowerCase(Locale.ROOT));
+            } else if (key instanceof Integer) {
+                duplicate = !integerKeys.add((Integer) key);
+            } else {
+                duplicate = !floatKeys.add((Float) key);
+            }
+            if (duplicate) throw new IllegalArgumentException("Duplicate primary key: " + key);
+        }
+    }
+
+    private void rewriteTable(Path tableFile, Path indexFile, TableSchema schema,
+                              List<Object[]> rows) throws IOException {
+        tableStorage.validateSchema(schema);
+        BinarySearchTreeIndex index =
+                new BinarySearchTreeIndex(indexKeyType(schema));
+        try (RandomAccessFile table = new RandomAccessFile(tableFile.toFile(), "rw")) {
+            table.setLength(0);
+            tableStorage.writeHeader(table, schema);
+            for (Object[] row : rows) {
+                long offset = table.length();
+                List<Object> values = java.util.Arrays.asList(row);
+                tableStorage.writeRecord(table, schema, values);
+                ColumnDefinition primaryKey = primaryKeyColumn(schema);
+                if (primaryKey != null) index.insert(row[primaryKeyIndex(schema)], offset);
+            }
+        } catch (IOException | RuntimeException e) {
+            throw e;
+        }
+        index.save(indexFile);
+    }
+
     private List<ColumnRef> buildColumnRefs(List<TableSchema> schemas) {
         List<ColumnRef> columns = new ArrayList<ColumnRef>();
         int rowIndex = 0;
@@ -224,7 +510,7 @@ public class DatabaseEngine {
             TableSchema schema = schemas.get(tableIndex);
             for (int columnIndex = 0; columnIndex < schema.columns.size(); columnIndex++) {
                 ColumnDefinition column = schema.columns.get(columnIndex);
-                columns.add(new ColumnRef(tableIndex, rowIndex,
+                columns.add(new ColumnRef(tableIndex, rowIndex, schema.name,
                         column.name, column.primaryKey));
                 rowIndex++;
             }
@@ -260,10 +546,18 @@ public class DatabaseEngine {
     }
 
     private ColumnRef resolveColumn(List<ColumnRef> allColumns, String name) {
+        int separator = name.indexOf('.');
+        String tableName = separator < 0 ? null : name.substring(0, separator);
+        String columnName = separator < 0 ? name : name.substring(separator + 1);
+        if (columnName.isEmpty() || (separator >= 0
+                && (tableName.isEmpty() || name.indexOf('.', separator + 1) >= 0))) {
+            throw new IllegalArgumentException("Invalid attribute name: " + name);
+        }
         ColumnRef found = null;
         for (int i = 0; i < allColumns.size(); i++) {
             ColumnRef column = allColumns.get(i);
-            if (column.name.equalsIgnoreCase(name)) {
+            if (column.name.equalsIgnoreCase(columnName)
+                    && (tableName == null || column.tableName.equalsIgnoreCase(tableName))) {
                 if (found != null) {
                     throw new IllegalArgumentException("Ambiguous attribute name: " + name);
                 }
@@ -425,6 +719,14 @@ public class DatabaseEngine {
         throw new IllegalArgumentException("Unsupported comparison operator: " + condition.operator);
     }
 
+    private int columnOffset(List<TableSchema> schemas, int tableIndex) {
+        int offset = 0;
+        for (int i = 0; i < tableIndex; i++) {
+            offset += schemas.get(i).columns.size();
+        }
+        return offset;
+    }
+
     private int compareValues(Object leftValue, Object rightValue) {
         if (leftValue instanceof Number && rightValue instanceof Number) {
             return Double.compare(((Number) leftValue).doubleValue(),
@@ -450,12 +752,15 @@ public class DatabaseEngine {
     private static final class ColumnRef {
         private final int tableIndex;
         private final int rowIndex;
+        private final String tableName;
         private final String name;
         private final boolean primaryKey;
 
-        private ColumnRef(int tableIndex, int rowIndex, String name, boolean primaryKey) {
+        private ColumnRef(int tableIndex, int rowIndex, String tableName,
+                          String name, boolean primaryKey) {
             this.tableIndex = tableIndex;
             this.rowIndex = rowIndex;
+            this.tableName = tableName;
             this.name = name;
             this.primaryKey = primaryKey;
         }
@@ -479,6 +784,13 @@ public class DatabaseEngine {
             if (column.primaryKey) return column;
         }
         return null;
+    }
+
+    private int primaryKeyIndex(TableSchema schema) {
+        for (int i = 0; i < schema.columns.size(); i++) {
+            if (schema.columns.get(i).primaryKey) return i;
+        }
+        return -1;
     }
 
     private String indexKeyType(TableSchema schema) {
@@ -506,7 +818,7 @@ public class DatabaseEngine {
     }
 
     private String safe(String name) {
-        if (name == null || !name.matches("[A-Za-z][A-Za-z0-9_]{0,19}")) {
+        if (name == null || !name.matches("[A-Za-z][A-Za-z0-9]{0,19}")) {
             throw new IllegalArgumentException("Invalid identifier: " + name);
         }
         return name;

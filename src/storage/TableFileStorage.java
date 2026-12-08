@@ -34,6 +34,7 @@ final class TableFileStorage {
         }
 
         Set<String> names = new HashSet<String>();
+        boolean hasPrimaryKey = false;
 
         for (int i = 0; i < schema.columns.size(); i++) {
             ColumnDefinition column = schema.columns.get(i);
@@ -49,10 +50,10 @@ final class TableFileStorage {
             }
             
             typeCode(column.type);
-            
-            if (column.primaryKey && i != 0) {
-                throw new IllegalArgumentException("The assignment allows the primary key on the first column only");
+            if (column.primaryKey && hasPrimaryKey) {
+                throw new IllegalArgumentException("A table can have only one primary key");
             }
+            hasPrimaryKey = hasPrimaryKey || column.primaryKey;
         }
     }
 
@@ -96,6 +97,7 @@ final class TableFileStorage {
         java.util.ArrayList<ColumnDefinition> columns =
                 new java.util.ArrayList<ColumnDefinition>(columnCount);
         Set<String> names = new HashSet<String>();
+        boolean hasPrimaryKey = false;
         for (int i = 0; i < columnCount; i++) {
             String columnName = table.readUTF();
             validateIdentifier(columnName);
@@ -108,9 +110,10 @@ final class TableFileStorage {
                 throw new IOException("Invalid column size in table header");
             }
             boolean primaryKey = table.readBoolean();
-            if (primaryKey && i != 0) {
-                throw new IOException("Primary key is not the first table column");
+            if (primaryKey && hasPrimaryKey) {
+                throw new IOException("Table header declares more than one primary key");
             }
+            hasPrimaryKey = hasPrimaryKey || primaryKey;
             columns.add(new ColumnDefinition(columnName, type, primaryKey));
         }
         return new TableSchema(tableName, columns);
@@ -211,7 +214,7 @@ final class TableFileStorage {
     }
 
     private void validateIdentifier(String name) {
-        if (name == null || !name.matches("[A-Za-z][A-Za-z0-9_]{0,19}")) {
+        if (name == null || !name.matches("[A-Za-z][A-Za-z0-9]{0,19}")) {
             throw new IllegalArgumentException("Invalid identifier: " + name);
         }
     }

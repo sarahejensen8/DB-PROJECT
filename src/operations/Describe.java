@@ -7,7 +7,8 @@ public class Describe implements Command {
     private final String tableName;
     public Describe(String tableName) { this.tableName = tableName; }
     public boolean execute(DatabaseEngine database) throws IOException {
-        database.describe(tableName);
+        if (tableName == null) database.describeAll();
+        else database.describe(tableName);
         return false;
     }
 }

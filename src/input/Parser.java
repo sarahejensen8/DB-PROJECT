@@ -3,6 +3,7 @@ package input;
 import model.ColumnDefinition;
 import model.SelectCondition;
 import model.TableSchema;
+import model.UpdateAssignment;
 import operations.Command;
 import operations.CreateDatabaseCommand;
 import operations.CreateTableCommand;
@@ -11,6 +12,11 @@ import operations.Exit;
 import operations.Insert;
 import operations.Select;
 import operations.Use;
+import operations.Rename;
+import operations.Update;
+import operations.Delete;
+import operations.Let;
+import operations.Input;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,6 +24,8 @@ import java.util.Locale;
 
 /** Hand-written recursive-descent parser for the supported starter commands. */
 public class Parser {
+    private static final int MAX_STRING_CONSTANT_CHARACTERS = 30;
+    private static final int MAX_TEXT_VALUE_CHARACTERS = 100;
     private final List<Token> tokens;
     private int current;
 
@@ -36,11 +44,25 @@ public class Parser {
         } else if (match("USE")) {
             command = new Use(expectIdentifier("database name"));
         } else if (match("DESCRIBE")) {
-            command = new Describe(expectIdentifier("table name"));
+            if (match("ALL")) {
+                command = new Describe(null);
+            } else {
+                command = new Describe(expectIdentifier("table name"));
+            }
         } else if (match("INSERT")) {
             command = parseInsert();
         } else if (match("SELECT")) {
             command = parseSelect();
+        } else if (match("RENAME")) {
+            command = parseRename();
+        } else if (match("UPDATE")) {
+            command = parseUpdate();
+        } else if (match("DELETE")) {
+            command = parseDelete();
+        } else if (match("LET")) {
+            command = parseLet();
+        } else if (match("INPUT")) {
+            command = parseInput();
         } else if (match("EXIT")) {
             command = new Exit();
         } else {
@@ -57,18 +79,30 @@ public class Parser {
         expect("(");
 
         List<Object> values = new ArrayList<Object>();
-        values.add(parseConstant());
-        while (match(",")) values.add(parseConstant());
+        values.add(parseConstant(MAX_TEXT_VALUE_CHARACTERS));
+        while (match(",")) values.add(parseConstant(MAX_TEXT_VALUE_CHARACTERS));
         expect(")");
         return new Insert(tableName, values);
     }
 
-    private Command parseSelect() {
-        List<String> selectedColumns = parseSelectColumnList();
-        expectKeyword("FROM");
-        List<String> tableNames = parseIdentifierList("table name");
-        List<SelectCondition> conditions = new ArrayList<SelectCondition>();
+    private Command parseRename() {
+        String tableName = expectIdentifier("table name after RENAME");
+        expect("(");
+        List<String> names = new ArrayList<String>();
+        names.add(expectIdentifier("attribute name"));
+        while (match(",")) names.add(expectIdentifier("attribute name"));
+        expect(")");
+        return new Rename(tableName, names);
+    }
 
+    private Command parseUpdate() {
+        String tableName = expectIdentifier("table name after UPDATE");
+        expectKeyword("SET");
+        List<UpdateAssignment> assignments = new ArrayList<UpdateAssignment>();
+        assignments.add(parseUpdateAssignment());
+        while (match(",")) assignments.add(parseUpdateAssignment());
+
+        List<SelectCondition> conditions = new ArrayList<SelectCondition>();
         if (match("WHERE")) {
             conditions.add(parseSelectCondition(""));
             while (check("AND") || check("OR")) {
@@ -76,7 +110,96 @@ public class Parser {
                 conditions.add(parseSelectCondition(connector));
             }
         }
+        return new Update(tableName, assignments, conditions);
+    }
+
+    private UpdateAssignment parseUpdateAssignment() {
+        String attributeName = expectIdentifier("attribute name in SET");
+        expect("=");
+        return new UpdateAssignment(attributeName, parseConstant());
+    }
+
+    private Command parseDelete() {
+        String tableName = expectIdentifier("table name after DELETE");
+        List<SelectCondition> conditions = new ArrayList<SelectCondition>();
+        if (match("WHERE")) {
+            conditions.add(parseSelectCondition(""));
+            while (check("AND") || check("OR")) {
+                String connector = advance().text.toUpperCase(Locale.ROOT);
+                conditions.add(parseSelectCondition(connector));
+            }
+        }
+        return new Delete(tableName, conditions);
+    }
+
+    private Command parseSelect() {
+        if (check("COUNT") || check("MIN") || check("MAX") || check("AVERAGE")) {
+            String function = advance().text.toUpperCase(Locale.ROOT);
+            expect("(");
+            String attribute;
+            if (match("*")) {
+                attribute = "*";
+            } else {
+                attribute = expectAttributeReference("attribute name in aggregate");
+            }
+            expect(")");
+            expectKeyword("FROM");
+            List<String> tableNames = parseIdentifierList("table name");
+            List<SelectCondition> conditions = parseWhereConditions();
+            if (function.equals("COUNT") && !"*".equals(attribute)) {
+                throw error("COUNT only supports COUNT(*)");
+            }
+            return new Select(tableNames, java.util.Collections.<String>emptyList(),
+                    conditions, function, attribute);
+        }
+
+        List<String> selectedColumns = parseSelectColumnList();
+        expectKeyword("FROM");
+        List<String> tableNames = parseIdentifierList("table name");
+        List<SelectCondition> conditions = parseWhereConditions();
         return new Select(tableNames, selectedColumns, conditions);
+    }
+
+    private List<SelectCondition> parseWhereConditions() {
+        List<SelectCondition> conditions = new ArrayList<SelectCondition>();
+        if (match("WHERE")) {
+            conditions.add(parseSelectCondition(""));
+            while (check("AND") || check("OR")) {
+                String connector = advance().text.toUpperCase(Locale.ROOT);
+                conditions.add(parseSelectCondition(connector));
+            }
+        }
+        return conditions;
+    }
+
+    private Command parseLet() {
+        String tableName = expectIdentifier("table name after LET");
+        expectKeyword("KEY");
+        String keyAttribute = expectIdentifier("key attribute");
+        expectKeyword("SELECT");
+        if (check("COUNT") || check("MIN") || check("MAX") || check("AVERAGE")) {
+            throw error("LET does not support aggregate SELECT operations");
+        }
+        List<String> selectedColumns = parseSelectColumnList();
+        expectKeyword("FROM");
+        List<String> tableNames = parseIdentifierList("table name");
+        List<SelectCondition> conditions = parseWhereConditions();
+        return new Let(tableName, keyAttribute, tableNames, selectedColumns, conditions);
+    }
+
+    private Command parseInput() {
+        String inputFileName = expectFileName("input file name");
+        String outputFileName = null;
+        if (match("OUTPUT")) outputFileName = expectFileName("output file name");
+        return new Input(inputFileName, outputFileName);
+    }
+
+    private String expectFileName(String description) {
+        Token token = advance();
+        if (token.kind != Token.Kind.WORD && token.kind != Token.Kind.STRING) {
+            throw error("Expected " + description);
+        }
+        return token.text;
     }
 
     private List<String> parseSelectColumnList() {
@@ -85,9 +208,9 @@ public class Parser {
             columns.add("*");
             return columns;
         }
-        columns.add(expectIdentifier("attribute name after SELECT"));
+        columns.add(expectAttributeReference("attribute name after SELECT"));
         while (match(",")) {
-            columns.add(expectIdentifier("attribute name after comma"));
+            columns.add(expectAttributeReference("attribute name after comma"));
         }
         return columns;
     }
@@ -102,7 +225,7 @@ public class Parser {
     }
 
     private SelectCondition parseSelectCondition(String connector) {
-        String leftAttribute = expectIdentifier("attribute name in WHERE condition");
+        String leftAttribute = expectAttributeReference("attribute name in WHERE condition");
         Token operator = advance();
         if (operator.kind != Token.Kind.SYMBOL
                 || !(operator.text.equals("=") || operator.text.equals("!=")
@@ -115,7 +238,7 @@ public class Parser {
         Object rightValue;
         boolean rightIsAttribute;
         if (right.kind == Token.Kind.WORD) {
-            rightValue = advance().text;
+            rightValue = expectAttributeReference("attribute name in WHERE condition");
             rightIsAttribute = true;
         } else {
             rightValue = parseConstant();
@@ -126,8 +249,18 @@ public class Parser {
     }
 
     private Object parseConstant() {
+        return parseConstant(MAX_STRING_CONSTANT_CHARACTERS);
+    }
+
+    private Object parseConstant(int maxStringCharacters) {
         Token token = advance();
-        if (token.kind == Token.Kind.STRING) return token.text;
+        if (token.kind == Token.Kind.STRING) {
+            if (token.text.length() > maxStringCharacters) {
+                throw error("String constants may contain at most "
+                        + maxStringCharacters + " characters");
+            }
+            return token.text;
+        }
         if (token.kind != Token.Kind.NUMBER) {
             throw error("Expected an integer, float, or quoted text value");
         }
@@ -186,7 +319,23 @@ public class Parser {
     private String expectIdentifier(String description) 
     {
         Token token = advance();
+        if (token.kind != Token.Kind.WORD
+                || !token.text.matches("[A-Za-z][A-Za-z0-9]{0,19}")) {
+            throw error("Expected " + description);
+        }
+        return token.text;
+    }
+
+    private String expectAttributeReference(String description) {
+        Token token = advance();
         if (token.kind != Token.Kind.WORD) throw error("Expected " + description);
+        String[] parts = token.text.split("\\.", -1);
+        if (parts.length < 1 || parts.length > 2) throw error("Expected " + description);
+        for (String part : parts) {
+            if (!part.matches("[A-Za-z][A-Za-z0-9]{0,19}")) {
+                throw error("Expected " + description);
+            }
+        }
         return token.text;
     }
     private void expectKeyword(String word) 

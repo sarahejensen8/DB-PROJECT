@@ -7,7 +7,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintStream;
 
-/** Reads complete semicolon-terminated commands, including multi-line input. */
+/** Collects text up to each semicolon and sends each command to the parser. */
 public class CommandReader {
     private final BufferedReader input;
     private final DatabaseEngine database;

@@ -14,16 +14,15 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
-// Coordinates database operations; TableFileStorage owns the table file format. 
-//This file handles database operations and uses the TableFileStorage class to manage the table file format and perform low-level file operations
-//DatabaseEngine class provides methods for operations and finding primary key offsets. also includes helper methods for resolving selected columns, projecting rows, and validating identifiers to be utilized
-
+/** Runs database operations and coordinates the table files and primary-key indexes. */
 public class DatabaseEngine {
     private final Path dataRoot = Paths.get("data");
     private final TableFileStorage tableStorage = new TableFileStorage();
+    // USE sets this path; later commands read and write files inside it.
     private Path currentDatabase;
 
     public void createDatabase(String name) throws IOException {
+        // A database is a directory that holds its table and index files.
         Files.createDirectories(databasePath(name));
     }
 
@@ -35,7 +34,6 @@ public class DatabaseEngine {
         currentDatabase = directory;
     }
 
-    //CREATE TABLE=======================================
     public void createTable(TableSchema schema) throws IOException {
         requireDatabase();
         tableStorage.validateSchema(schema);
@@ -47,18 +45,19 @@ public class DatabaseEngine {
         }
 
         try {
+            // The schema goes in the table file; each table also gets its own index file.
             try (RandomAccessFile table = new RandomAccessFile(tableFile.toFile(), "rw")) {
                 tableStorage.writeHeader(table, schema);
             }
             new BinarySearchTreeIndex(indexKeyType(schema)).save(indexFile);
         } catch (IOException | RuntimeException e) {
+            // Do not leave half of a table behind if creating either file fails.
             Files.deleteIfExists(tableFile);
             Files.deleteIfExists(indexFile);
             throw e;
         }
     }
 
-    //DESCRIBE========================================
     public void describe(String tableName) throws IOException {
         requireDatabase();
         TableSchema schema = tableStorage.readSchema(tablePath(tableName));
@@ -117,6 +116,7 @@ public class DatabaseEngine {
         }
         TableSchema newSchema = new TableSchema(oldSchema.name, columns);
 
+        // Keep the existing row values, but write a new header with the renamed columns.
         List<Object[]> rows = readAllRows(tableFile, oldSchema);
         rewriteTable(tableFile, indexFile, newSchema, rows);
     }
@@ -143,6 +143,7 @@ public class DatabaseEngine {
         List<TableSchema> schemas = java.util.Collections.singletonList(schema);
         List<ColumnRef> allColumns = buildColumnRefs(schemas);
         validateConditions(allColumns, conditions);
+        // Apply changes in memory first so invalid values or duplicate keys do not get saved.
         List<Object[]> rows = readAllRows(tableFile, schema);
         List<Object[]> updatedRows = new ArrayList<Object[]>();
         int count = 0;
@@ -173,6 +174,7 @@ public class DatabaseEngine {
         TableSchema schema = tableStorage.readSchema(tableFile);
 
         if (conditions == null || conditions.isEmpty()) {
+            // DELETE without WHERE removes the whole table, not just its rows.
             int count = readAllRows(tableFile, schema).size();
             Files.deleteIfExists(tableFile);
             Files.deleteIfExists(indexFile);
@@ -193,7 +195,6 @@ public class DatabaseEngine {
         return count;
     }
 
-    //INSERT=============================================
     public void insert(String tableName, List<Object> values) throws IOException {
         requireDatabase();
         Path tableFile = tablePath(tableName);
@@ -221,6 +222,7 @@ public class DatabaseEngine {
         ColumnDefinition primaryKeyColumn = primaryKeyColumn(schema);
         Object primaryKey = null;
         if (primaryKeyColumn != null) {
+            // Check the index before writing so duplicate keys never reach the table file.
             primaryKey = storedValues.get(primaryKeyIndex(schema));
             if (index.find(primaryKey) != null) {
                 throw new IllegalArgumentException("Duplicate primary key: " + primaryKey);
@@ -228,6 +230,7 @@ public class DatabaseEngine {
         }
 
         try (RandomAccessFile table = new RandomAccessFile(tableFile.toFile(), "rw")) {
+            // Save the row's starting position so the index can point directly to it.
             long recordOffset = table.length();
             table.seek(recordOffset);
             try {
@@ -243,17 +246,11 @@ public class DatabaseEngine {
         }
     }
 
-    //SELECT==============================================
-    
-    //reads one table and projects the requested columns
-    //tables with a primary key are read in BST in-order traversal
-    //tables without one are read from the file  (simplicity)
-
     public List<Object[]> select(String tableName, List<String> selectedColumns) throws IOException {
         requireDatabase();
         if (selectedColumns == null || selectedColumns.isEmpty()) {
             throw new IllegalArgumentException("SELECT must name at least one column or use *");
-        } //validate column names later after reading the schema
+        }
         List<String> tableNames = new ArrayList<String>();
         tableNames.add(tableName);
         QueryResult result = select(tableNames, selectedColumns,
@@ -267,6 +264,7 @@ public class DatabaseEngine {
         requireDatabase();
         String normalized = function == null ? "" : function.toUpperCase(Locale.ROOT);
         if ("COUNT".equals(normalized)) {
+            // COUNT(*) counts the rows left after the WHERE conditions are applied.
             QueryResult result = select(tableNames, java.util.Arrays.asList("*"), conditions);
             List<Object[]> rows = new ArrayList<Object[]>();
             rows.add(new Object[]{Integer.valueOf(result.rows.size())});
@@ -345,6 +343,7 @@ public class DatabaseEngine {
             throw new IllegalArgumentException("LET key must be one of the selected attributes");
         }
 
+        // Keep the SELECT column order; the chosen key does not have to be the first column.
         List<ColumnDefinition> columns = new ArrayList<ColumnDefinition>();
         for (ColumnRef ref : selectedRefs) {
             ColumnDefinition source = schemas.get(ref.tableIndex).columns.get(
@@ -362,6 +361,7 @@ public class DatabaseEngine {
             }
             rows.add(validated);
         }
+        // Check all key values before creating the new table.
         validateUniquePrimaryKeys(resultSchema, rows);
         createTable(resultSchema);
         for (Object[] row : rows) insert(tableName, java.util.Arrays.asList(row));
@@ -384,7 +384,7 @@ public class DatabaseEngine {
             Path tableFile = tablePath(tableName);
             if (!Files.exists(tableFile)) {
                 throw new IllegalStateException("Table does not exist: " + tableName);
-            } //TODO: used VSCODE tab. Check for errors.
+            }
             schemas.add(tableStorage.readSchema(tableFile));
         }
 
@@ -414,19 +414,15 @@ public class DatabaseEngine {
         return new QueryResult(resultColumnNames, selectedRows);
     }
 
-    //PRIMARYKEY LOOKUP========================================================
-    //TODO: Note, sorry for excessive comments here. trying to understand the logic. I will remove them later if needed.
     public Long findPrimaryKeyOffset(String tableName, Object key) throws IOException {
         requireDatabase();
         TableSchema schema = tableStorage.readSchema(tablePath(tableName));
-        ColumnDefinition primaryKey = primaryKeyColumn(schema); //finds the primary key column in the schema
-
-        //if none
+        ColumnDefinition primaryKey = primaryKeyColumn(schema);
         if (primaryKey == null) {
             throw new IllegalStateException("Table has no primary key: " + tableName);
         }
 
-        //normalize key value to match the type of the primary key column
+        // Convert the search value to the key's table type before looking it up.
         Object normalizedKey = tableStorage.validateValue(primaryKey, key);
         return BinarySearchTreeIndex.load(indexPath(tableName), primaryKey.type).find(normalizedKey);
     }
@@ -488,6 +484,7 @@ public class DatabaseEngine {
         BinarySearchTreeIndex index =
                 new BinarySearchTreeIndex(indexKeyType(schema));
         try (RandomAccessFile table = new RandomAccessFile(tableFile.toFile(), "rw")) {
+            // Rewriting rows changes their file positions, so rebuild the index with new offsets.
             table.setLength(0);
             tableStorage.writeHeader(table, schema);
             for (Object[] row : rows) {
@@ -578,6 +575,7 @@ public class DatabaseEngine {
             tableStorage.readHeader(table);
             long firstRecordOffset = table.getFilePointer();
             if (primaryKey == null) {
+                // Without a primary key there is no index to determine row order.
                 while (table.getFilePointer() < table.length()) {
                     rows.add(tableStorage.readRecord(table, schema));
                 }
@@ -589,6 +587,7 @@ public class DatabaseEngine {
             PrimaryKeyLookup lookup = findPrimaryKeyLookup(tableIndex, primaryKey,
                     allColumns, conditions);
             if (lookup.applicable) {
+                // A primary-key equality can read one matching row directly from the index.
                 if (lookup.compatible) {
                     Long offset = index.find(lookup.key);
                     if (offset != null) {
@@ -599,6 +598,7 @@ public class DatabaseEngine {
                 return rows;
             }
 
+            // Other searches follow the BST's sorted order and read each row by its saved offset.
             List<BinarySearchTreeIndex.Entry> entries = index.inOrderEntries();
             for (int i = 0; i < entries.size(); i++) {
                 long offset = entries.get(i).recordOffset;
@@ -611,6 +611,7 @@ public class DatabaseEngine {
     private PrimaryKeyLookup findPrimaryKeyLookup(int tableIndex, ColumnDefinition primaryKey,
                                                    List<ColumnRef> allColumns,
                                                    List<SelectCondition> conditions) {
+        // With OR, skipping rows after a key match could hide other valid results.
         for (int i = 1; i < conditions.size(); i++) {
             if (!"AND".equalsIgnoreCase(conditions.get(i).connector)) {
                 return new PrimaryKeyLookup(false, false, null);
@@ -651,6 +652,7 @@ public class DatabaseEngine {
     }
 
     private List<Object[]> combineRows(List<List<Object[]>> rowsByTable) {
+        // Multiple FROM tables are combined into every possible row pairing.
         List<Object[]> combinations = new ArrayList<Object[]>();
         combinations.add(new Object[0]);
         for (int tableIndex = 0; tableIndex < rowsByTable.size(); tableIndex++) {
@@ -682,6 +684,7 @@ public class DatabaseEngine {
     private boolean matchesConditions(Object[] row, List<ColumnRef> allColumns,
                                       List<SelectCondition> conditions) {
         if (conditions.isEmpty()) return true;
+        // Evaluate AND groups first, with OR separating those groups.
         boolean anyGroupMatches = false;
         boolean currentAndGroupMatches = evaluateCondition(row, allColumns, conditions.get(0));
         for (int i = 1; i < conditions.size(); i++) {
@@ -738,6 +741,7 @@ public class DatabaseEngine {
         throw new IllegalArgumentException("WHERE values must have compatible types");
     }
 
+    /** Holds the column names and rows returned by a SELECT query. */
     public static final class QueryResult {
         public final List<String> columnNames;
         public final List<Object[]> rows;
@@ -749,6 +753,7 @@ public class DatabaseEngine {
         }
     }
 
+    /** Connects a column name to its table and position in a combined query row. */
     private static final class ColumnRef {
         private final int tableIndex;
         private final int rowIndex;
@@ -766,6 +771,7 @@ public class DatabaseEngine {
         }
     }
 
+    /** Describes whether a WHERE clause can use a direct primary-key lookup. */
     private static final class PrimaryKeyLookup {
         private final boolean applicable;
         private final boolean compatible;

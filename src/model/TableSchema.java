@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** Table name and ordered column definitions. */
+/** Stores a table's name and columns in their defined order. */
 public class TableSchema {
     public final String name;
     public final List<ColumnDefinition> columns;

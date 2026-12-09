@@ -3,7 +3,7 @@ package input;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Tokenizes identifiers, quoted strings, punctuation, and comparison operators. */
+/** Splits command text into words, values, symbols, and comparison operators. */
 public class Lexer {
     private final String source;
     private final List<Token> tokens = new ArrayList<Token>();

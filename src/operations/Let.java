@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/** Saves the result of a SELECT as a new table with a chosen key column. */
 public class Let implements Command {
     private final String tableName;
     private final String keyAttribute;

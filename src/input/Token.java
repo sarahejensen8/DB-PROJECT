@@ -1,8 +1,9 @@
 package input;
 
-/** One lexical token produced by Lexer. */
+/** One piece of command text identified by the lexer. */
 public class Token {
-    public enum Kind { 
+    /** The kind of text a token contains. */
+    public enum Kind {
         WORD, NUMBER, STRING, SYMBOL, END 
     }
     public final Kind kind;

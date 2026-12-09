@@ -1,6 +1,6 @@
 package model;
 
-/** One AttrName = Constant assignment in an UPDATE statement. */
+/** Stores one column name and its new value from an UPDATE command. */
 public class UpdateAssignment {
     public final String attributeName;
     public final Object value;

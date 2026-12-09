@@ -137,3 +137,433 @@ INFO: Unsupported notification method: $/setTrace
 2026.12.08 18:27:36 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Select.java. Using fallback presentation compiler.
 Dec 08, 2026 6:31:15 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
 INFO: Unsupported notification method: $/setTrace
+2026.12.08 19:55:34 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Token.java. Using fallback presentation compiler.
+2026.12.08 19:55:40 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Token.java. Using fallback presentation compiler.
+2026.12.08 19:55:40 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Use.java
+2026.12.08 19:55:40 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Use.java. Using fallback presentation compiler.
+2026.12.08 19:55:40 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Use.java. Using fallback presentation compiler.
+2026.12.08 19:55:40 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Use.java. Using fallback presentation compiler.
+2026.12.08 19:55:41 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Use.java. Using fallback presentation compiler.
+2026.12.08 19:55:41 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Use.java. Using fallback presentation compiler.
+2026.12.08 19:55:41 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Update.java
+2026.12.08 19:55:41 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Update.java. Using fallback presentation compiler.
+2026.12.08 19:55:41 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Update.java. Using fallback presentation compiler.
+2026.12.08 19:55:41 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Update.java. Using fallback presentation compiler.
+2026.12.08 19:55:42 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Update.java. Using fallback presentation compiler.
+2026.12.08 19:55:45 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Update.java. Using fallback presentation compiler.
+2026.12.08 19:55:45 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Let.java
+2026.12.08 19:55:45 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Let.java. Using fallback presentation compiler.
+2026.12.08 19:55:45 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Let.java. Using fallback presentation compiler.
+2026.12.08 19:55:45 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Let.java. Using fallback presentation compiler.
+2026.12.08 19:55:46 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Let.java. Using fallback presentation compiler.
+2026.12.08 19:55:50 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Let.java. Using fallback presentation compiler.
+2026.12.08 19:55:50 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Let.java. Using fallback presentation compiler.
+2026.12.08 19:55:51 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Let.java. Using fallback presentation compiler.
+2026.12.08 19:55:51 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Let.java. Using fallback presentation compiler.
+2026.12.08 19:55:53 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Let.java. Using fallback presentation compiler.
+2026.12.08 19:55:53 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Let.java. Using fallback presentation compiler.
+2026.12.08 19:55:54 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Let.java. Using fallback presentation compiler.
+2026.12.08 19:55:54 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Let.java. Using fallback presentation compiler.
+2026.12.08 19:55:56 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Let.java. Using fallback presentation compiler.
+2026.12.08 19:56:04 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Let.java. Using fallback presentation compiler.
+2026.12.08 19:56:04 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Rename.java
+2026.12.08 19:56:04 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Rename.java. Using fallback presentation compiler.
+2026.12.08 19:56:04 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Rename.java. Using fallback presentation compiler.
+Dec 08, 2026 7:56:04 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 182
+2026.12.08 19:56:04 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Rename.java. Using fallback presentation compiler.
+2026.12.08 19:56:04 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Rename.java. Using fallback presentation compiler.
+2026.12.08 19:56:07 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Rename.java. Using fallback presentation compiler.
+2026.12.08 19:56:09 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Rename.java. Using fallback presentation compiler.
+2026.12.08 19:56:12 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Rename.java. Using fallback presentation compiler.
+2026.12.08 19:56:12 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Rename.java. Using fallback presentation compiler.
+2026.12.08 19:56:13 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Rename.java. Using fallback presentation compiler.
+2026.12.08 19:56:15 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Rename.java. Using fallback presentation compiler.
+2026.12.08 19:56:19 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Rename.java. Using fallback presentation compiler.
+2026.12.08 19:56:19 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Select.java
+2026.12.08 19:56:19 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Select.java. Using fallback presentation compiler.
+2026.12.08 19:56:19 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Select.java. Using fallback presentation compiler.
+2026.12.08 19:56:19 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Select.java. Using fallback presentation compiler.
+2026.12.08 19:56:20 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Select.java. Using fallback presentation compiler.
+2026.12.08 19:56:25 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Select.java. Using fallback presentation compiler.
+2026.12.08 19:56:25 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Select.java. Using fallback presentation compiler.
+2026.12.08 19:56:25 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Select.java. Using fallback presentation compiler.
+2026.12.08 19:56:33 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Select.java. Using fallback presentation compiler.
+2026.12.08 19:56:33 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java
+2026.12.08 19:56:33 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+2026.12.08 19:56:33 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+Dec 08, 2026 7:56:33 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 215
+2026.12.08 19:56:33 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+2026.12.08 19:56:33 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+2026.12.08 19:56:53 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+2026.12.08 19:57:17 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+2026.12.08 19:57:42 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+2026.12.08 19:57:42 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java
+2026.12.08 19:57:42 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+2026.12.08 19:57:42 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+2026.12.08 19:57:42 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+2026.12.08 19:57:42 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+2026.12.08 19:57:49 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+2026.12.08 19:57:49 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/TableFileStorage.java
+2026.12.08 19:57:49 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/TableFileStorage.java. Using fallback presentation compiler.
+2026.12.08 19:57:50 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/TableFileStorage.java. Using fallback presentation compiler.Dec 08, 2026 7:57:50 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 239
+
+2026.12.08 19:57:49 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/TableFileStorage.java. Using fallback presentation compiler.
+Dec 08, 2026 7:57:50 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 242
+2026.12.08 19:57:50 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/TableFileStorage.java. Using fallback presentation compiler.
+2026.12.08 19:58:19 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/TableFileStorage.java. Using fallback presentation compiler.
+2026.12.08 19:58:19 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java
+2026.12.08 19:58:19 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 19:58:19 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 19:58:19 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 19:58:20 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 19:58:19 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 19:59:04 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:00:49 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:01:13 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:01:14 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:01:14 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:01:14 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:01:16 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:01:16 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:01:16 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:01:20 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:01:20 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:01:20 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:01:22 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:01:22 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:01:22 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:01:29 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:04:45 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:04:45 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:05:07 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:05:07 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:05:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:05:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+2026.12.08 20:05:23 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java
+2026.12.08 20:05:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+2026.12.08 20:05:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+2026.12.08 20:05:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+2026.12.08 20:05:25 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+2026.12.08 20:05:25 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java
+2026.12.08 20:05:25 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java. Using fallback presentation compiler.
+2026.12.08 20:05:25 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java. Using fallback presentation compiler.
+2026.12.08 20:05:25 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java. Using fallback presentation compiler.
+2026.12.08 20:05:26 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java. Using fallback presentation compiler.
+2026.12.08 20:05:30 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java. Using fallback presentation compiler.
+2026.12.08 20:05:30 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java
+2026.12.08 20:05:30 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:05:30 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:05:30 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:05:30 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:18 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:18 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:18 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Token.java
+2026.12.08 20:07:19 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:18 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/SelectCondition.java. Using fallback presentation compiler.
+2026.12.08 20:07:19 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/SelectCondition.java
+2026.12.08 20:07:19 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:20 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java
+2026.12.08 20:07:19 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:20 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/ColumnDefinition.java
+2026.12.08 20:07:20 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:20 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Command.java
+2026.12.08 20:07:20 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/SelectCondition.java
+2026.12.08 20:07:20 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:20 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/CreateTableCommand.java
+2026.12.08 20:07:20 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:20 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Insert.java
+2026.12.08 20:07:20 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Use.java
+2026.12.08 20:07:20 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:20 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Exit.java
+2026.12.08 20:07:20 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/TableSchema.java
+2026.12.08 20:07:20 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:20 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/CreateDatabaseCommand.java
+2026.12.08 20:07:20 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/BinarySearchTreeIndex.java
+2026.12.08 20:07:20 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:20 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java
+2026.12.08 20:07:20 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:20 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Describe.java
+2026.12.08 20:07:20 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:20 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Rename.java
+2026.12.08 20:07:20 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:21 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Delete.java. Using fallback presentation compiler.
+2026.12.08 20:07:21 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Delete.java
+2026.12.08 20:07:22 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:21 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Parser.java. Using fallback presentation compiler.
+2026.12.08 20:07:22 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Parser.java
+2026.12.08 20:07:22 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/UpdateAssignment.java. Using fallback presentation compiler.
+2026.12.08 20:07:22 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/UpdateAssignment.java
+2026.12.08 20:07:22 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/UpdateAssignment.java
+2026.12.08 20:07:22 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/UpdateAssignment.java. Using fallback presentation compiler.
+2026.12.08 20:07:22 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Update.java. Using fallback presentation compiler.
+2026.12.08 20:07:22 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Update.java
+2026.12.08 20:07:22 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:22 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Select.java. Using fallback presentation compiler.
+2026.12.08 20:07:22 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Select.java
+2026.12.08 20:07:22 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:22 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Delete.java. Using fallback presentation compiler.
+2026.12.08 20:07:23 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Delete.java
+2026.12.08 20:07:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:22 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Delete.java. Using fallback presentation compiler.
+2026.12.08 20:07:22 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Delete.java
+2026.12.08 20:07:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:22 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/TableFileStorage.java. Using fallback presentation compiler.
+2026.12.08 20:07:23 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/TableFileStorage.java
+2026.12.08 20:07:23 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Delete.java
+2026.12.08 20:07:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Delete.java. Using fallback presentation compiler.
+2026.12.08 20:07:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Delete.java. Using fallback presentation compiler.
+2026.12.08 20:07:23 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Delete.java
+2026.12.08 20:07:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Token.java. Using fallback presentation compiler.
+2026.12.08 20:07:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+2026.12.08 20:07:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/ColumnDefinition.java. Using fallback presentation compiler.
+2026.12.08 20:07:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Command.java. Using fallback presentation compiler.
+2026.12.08 20:07:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/SelectCondition.java. Using fallback presentation compiler.
+2026.12.08 20:07:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/CreateTableCommand.java. Using fallback presentation compiler.
+2026.12.08 20:07:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Insert.java. Using fallback presentation compiler.
+2026.12.08 20:07:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Use.java. Using fallback presentation compiler.
+2026.12.08 20:07:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Exit.java. Using fallback presentation compiler.
+2026.12.08 20:07:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/TableSchema.java. Using fallback presentation compiler.
+2026.12.08 20:07:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/CreateDatabaseCommand.java. Using fallback presentation compiler.
+2026.12.08 20:07:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/BinarySearchTreeIndex.java. Using fallback presentation compiler.
+2026.12.08 20:07:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:07:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Describe.java. Using fallback presentation compiler.
+2026.12.08 20:07:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Rename.java. Using fallback presentation compiler.
+2026.12.08 20:07:24 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:26 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java
+2026.12.08 20:07:26 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:28 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:07:29 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:41 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java
+2026.12.08 20:07:41 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:07:43 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:08:16 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:08:19 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:09:09 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java
+2026.12.08 20:09:09 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+2026.12.08 20:09:09 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+2026.12.08 20:09:09 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+2026.12.08 20:09:09 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+2026.12.08 20:09:09 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+2026.12.08 20:09:11 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+2026.12.08 20:09:20 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/app/Main.java. Using fallback presentation compiler.
+2026.12.08 20:09:20 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java
+2026.12.08 20:09:20 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java. Using fallback presentation compiler.
+2026.12.08 20:09:20 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java. Using fallback presentation compiler.
+2026.12.08 20:09:20 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java. Using fallback presentation compiler.
+2026.12.08 20:09:21 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java. Using fallback presentation compiler.
+2026.12.08 20:09:32 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java. Using fallback presentation compiler.
+2026.12.08 20:09:32 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java
+2026.12.08 20:09:32 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:09:32 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:09:32 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:09:33 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:09:33 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:09:33 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java
+2026.12.08 20:09:33 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java. Using fallback presentation compiler.
+2026.12.08 20:09:33 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java. Using fallback presentation compiler.
+2026.12.08 20:09:33 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java. Using fallback presentation compiler.
+2026.12.08 20:09:34 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java. Using fallback presentation compiler.
+2026.12.08 20:09:40 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java. Using fallback presentation compiler.
+2026.12.08 20:09:42 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java. Using fallback presentation compiler.
+2026.12.08 20:09:44 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java. Using fallback presentation compiler.
+2026.12.08 20:09:44 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:09:44 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java
+2026.12.08 20:09:44 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:09:44 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:09:44 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:09:57 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:09:57 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Parser.java
+2026.12.08 20:09:57 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Parser.java. Using fallback presentation compiler.
+2026.12.08 20:09:57 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Parser.java. Using fallback presentation compiler.
+2026.12.08 20:09:57 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Parser.java. Using fallback presentation compiler.
+2026.12.08 20:09:57 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Parser.java. Using fallback presentation compiler.
+2026.12.08 20:10:12 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Parser.java. Using fallback presentation compiler.
+2026.12.08 20:10:12 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Token.java
+2026.12.08 20:10:12 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Token.java. Using fallback presentation compiler.
+2026.12.08 20:10:12 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Token.java. Using fallback presentation compiler.
+2026.12.08 20:10:12 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Token.java. Using fallback presentation compiler.
+2026.12.08 20:10:13 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Token.java. Using fallback presentation compiler.
+2026.12.08 20:10:15 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Token.java. Using fallback presentation compiler.
+2026.12.08 20:10:15 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Parser.java
+2026.12.08 20:10:15 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Parser.java. Using fallback presentation compiler.
+2026.12.08 20:10:15 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Parser.java. Using fallback presentation compiler.
+2026.12.08 20:10:15 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Parser.java. Using fallback presentation compiler.
+2026.12.08 20:10:16 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Parser.java. Using fallback presentation compiler.
+2026.12.08 20:10:15 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Parser.java. Using fallback presentation compiler.
+2026.12.08 20:10:35 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Parser.java. Using fallback presentation compiler.
+2026.12.08 20:10:35 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Token.java
+2026.12.08 20:10:35 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Token.java. Using fallback presentation compiler.
+2026.12.08 20:10:35 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Token.java. Using fallback presentation compiler.
+2026.12.08 20:10:35 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Token.java. Using fallback presentation compiler.
+2026.12.08 20:10:35 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Token.java. Using fallback presentation compiler.
+2026.12.08 20:10:35 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Token.java. Using fallback presentation compiler.
+2026.12.08 20:10:36 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Parser.java
+2026.12.08 20:10:36 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Parser.java. Using fallback presentation compiler.
+2026.12.08 20:10:36 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Parser.java. Using fallback presentation compiler.
+2026.12.08 20:10:36 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Parser.java. Using fallback presentation compiler.
+2026.12.08 20:10:36 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Parser.java. Using fallback presentation compiler.
+2026.12.08 20:10:43 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Parser.java. Using fallback presentation compiler.
+2026.12.08 20:10:43 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java
+2026.12.08 20:10:43 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:10:43 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:10:43 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:10:44 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:10:43 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:10:47 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.08 20:10:47 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Token.java
+2026.12.08 20:10:47 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Token.java. Using fallback presentation compiler.
+2026.12.08 20:10:48 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Token.java. Using fallback presentation compiler.
+2026.12.08 20:10:47 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Token.java. Using fallback presentation compiler.
+2026.12.08 20:10:48 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Token.java. Using fallback presentation compiler.
+2026.12.08 20:10:49 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Token.java. Using fallback presentation compiler.
+2026.12.08 20:11:00 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Token.java. Using fallback presentation compiler.
+2026.12.08 20:11:00 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/ColumnDefinition.java
+2026.12.08 20:11:00 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/ColumnDefinition.java. Using fallback presentation compiler.
+2026.12.08 20:11:00 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/ColumnDefinition.java. Using fallback presentation compiler.
+2026.12.08 20:11:00 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/ColumnDefinition.java. Using fallback presentation compiler.
+2026.12.08 20:11:00 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/ColumnDefinition.java. Using fallback presentation compiler.
+2026.12.08 20:11:08 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/ColumnDefinition.java. Using fallback presentation compiler.
+2026.12.08 20:11:08 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/SelectCondition.java. Using fallback presentation compiler.
+2026.12.08 20:11:08 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/SelectCondition.java
+2026.12.08 20:11:08 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/SelectCondition.java. Using fallback presentation compiler.
+2026.12.08 20:11:08 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/SelectCondition.java. Using fallback presentation compiler.
+2026.12.08 20:11:09 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/SelectCondition.java. Using fallback presentation compiler.
+2026.12.08 20:11:09 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/SelectCondition.java. Using fallback presentation compiler.
+2026.12.08 20:11:35 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/SelectCondition.java. Using fallback presentation compiler.
+2026.12.08 20:11:35 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/TableSchema.java
+2026.12.08 20:11:35 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/TableSchema.java. Using fallback presentation compiler.
+2026.12.08 20:11:35 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/TableSchema.java. Using fallback presentation compiler.
+2026.12.08 20:11:35 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/TableSchema.java. Using fallback presentation compiler.
+2026.12.08 20:11:35 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/TableSchema.java. Using fallback presentation compiler.
+2026.12.08 20:11:35 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/TableSchema.java. Using fallback presentation compiler.
+2026.12.08 20:11:41 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/TableSchema.java. Using fallback presentation compiler.
+2026.12.08 20:11:41 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/UpdateAssignment.java
+2026.12.08 20:11:41 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/UpdateAssignment.java. Using fallback presentation compiler.
+2026.12.08 20:11:41 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/UpdateAssignment.java. Using fallback presentation compiler.
+2026.12.08 20:11:41 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/UpdateAssignment.java. Using fallback presentation compiler.
+2026.12.08 20:11:42 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/UpdateAssignment.java. Using fallback presentation compiler.
+2026.12.08 20:12:05 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/model/UpdateAssignment.java. Using fallback presentation compiler.
+2026.12.08 20:12:05 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Command.java
+2026.12.08 20:12:05 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Command.java. Using fallback presentation compiler.
+2026.12.08 20:12:05 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Command.java. Using fallback presentation compiler.
+2026.12.08 20:12:05 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Command.java. Using fallback presentation compiler.
+2026.12.08 20:12:05 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Command.java. Using fallback presentation compiler.
+2026.12.08 20:12:34 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Command.java. Using fallback presentation compiler.
+2026.12.08 20:12:34 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/CreateDatabaseCommand.java
+2026.12.08 20:12:34 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/CreateDatabaseCommand.java. Using fallback presentation compiler.
+2026.12.08 20:12:34 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/CreateDatabaseCommand.java. Using fallback presentation compiler.
+2026.12.08 20:12:34 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/CreateDatabaseCommand.java. Using fallback presentation compiler.
+2026.12.08 20:12:34 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/CreateDatabaseCommand.java. Using fallback presentation compiler.
+2026.12.08 20:12:44 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/CreateDatabaseCommand.java. Using fallback presentation compiler.
+2026.12.08 20:12:44 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/CreateTableCommand.java
+2026.12.08 20:12:44 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/CreateTableCommand.java. Using fallback presentation compiler.
+2026.12.08 20:12:44 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/CreateTableCommand.java. Using fallback presentation compiler.
+2026.12.08 20:12:44 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/CreateTableCommand.java. Using fallback presentation compiler.
+2026.12.08 20:12:45 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/CreateTableCommand.java. Using fallback presentation compiler.
+2026.12.08 20:12:44 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/CreateTableCommand.java. Using fallback presentation compiler.
+2026.12.08 20:12:47 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/CreateTableCommand.java. Using fallback presentation compiler.
+2026.12.08 20:12:47 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Delete.java
+2026.12.08 20:12:47 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Delete.java. Using fallback presentation compiler.
+2026.12.08 20:12:47 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Delete.java. Using fallback presentation compiler.
+2026.12.08 20:12:47 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Delete.java. Using fallback presentation compiler.
+2026.12.08 20:12:48 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Delete.java. Using fallback presentation compiler.
+2026.12.08 20:13:00 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Delete.java. Using fallback presentation compiler.
+2026.12.08 20:13:00 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Describe.java
+2026.12.08 20:13:00 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Describe.java. Using fallback presentation compiler.
+2026.12.08 20:13:00 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Describe.java. Using fallback presentation compiler.
+2026.12.08 20:13:00 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Describe.java. Using fallback presentation compiler.
+2026.12.08 20:13:00 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Describe.java. Using fallback presentation compiler.
+2026.12.08 20:13:13 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Describe.java. Using fallback presentation compiler.
+2026.12.08 20:13:13 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Exit.java
+2026.12.08 20:13:13 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Exit.java. Using fallback presentation compiler.
+2026.12.08 20:13:13 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Exit.java. Using fallback presentation compiler.
+2026.12.08 20:13:13 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Exit.java. Using fallback presentation compiler.
+2026.12.08 20:13:13 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Exit.java. Using fallback presentation compiler.
+2026.12.08 20:13:16 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Exit.java. Using fallback presentation compiler.
+2026.12.08 20:13:16 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Input.java
+2026.12.08 20:13:16 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Input.java. Using fallback presentation compiler.
+2026.12.08 20:13:16 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Input.java. Using fallback presentation compiler.
+2026.12.08 20:13:16 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Input.java. Using fallback presentation compiler.
+2026.12.08 20:13:17 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Input.java. Using fallback presentation compiler.
+2026.12.08 20:13:27 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Input.java. Using fallback presentation compiler.
+2026.12.08 20:13:27 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Insert.java. Using fallback presentation compiler.
+2026.12.08 20:13:27 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Insert.java
+2026.12.08 20:13:27 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Insert.java. Using fallback presentation compiler.
+Dec 08, 2026 8:13:27 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 1479
+2026.12.08 20:13:27 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Insert.java. Using fallback presentation compiler.
+2026.12.08 20:13:27 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Insert.java. Using fallback presentation compiler.
+2026.12.08 20:13:42 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Insert.java. Using fallback presentation compiler.
+2026.12.08 20:13:42 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Let.java. Using fallback presentation compiler.
+2026.12.08 20:13:42 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Let.java
+2026.12.08 20:13:42 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Let.java. Using fallback presentation compiler.
+Dec 08, 2026 8:13:42 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 1512
+2026.12.08 20:13:42 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Let.java. Using fallback presentation compiler.
+2026.12.08 20:13:42 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Let.java. Using fallback presentation compiler.
+2026.12.08 20:13:42 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Let.java. Using fallback presentation compiler.
+2026.12.08 20:13:52 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Let.java. Using fallback presentation compiler.
+2026.12.08 20:13:52 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Rename.java
+2026.12.08 20:13:52 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Rename.java. Using fallback presentation compiler.
+2026.12.08 20:13:52 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Rename.java. Using fallback presentation compiler.
+2026.12.08 20:13:52 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Rename.java. Using fallback presentation compiler.
+2026.12.08 20:13:52 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Rename.java. Using fallback presentation compiler.
+2026.12.08 20:13:56 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Rename.java. Using fallback presentation compiler.
+2026.12.08 20:13:56 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Select.java. Using fallback presentation compiler.
+2026.12.08 20:13:56 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Select.java
+2026.12.08 20:13:56 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Select.java. Using fallback presentation compiler.
+2026.12.08 20:13:56 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Select.java. Using fallback presentation compiler.
+2026.12.08 20:13:56 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Select.java. Using fallback presentation compiler.
+2026.12.08 20:13:56 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Select.java. Using fallback presentation compiler.
+2026.12.08 20:14:08 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Select.java. Using fallback presentation compiler.
+2026.12.08 20:14:08 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Update.java. Using fallback presentation compiler.
+2026.12.08 20:14:08 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Update.java
+2026.12.08 20:14:08 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Update.java. Using fallback presentation compiler.
+2026.12.08 20:14:08 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Update.java. Using fallback presentation compiler.
+2026.12.08 20:14:08 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Update.java. Using fallback presentation compiler.
+2026.12.08 20:14:09 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Update.java. Using fallback presentation compiler.
+2026.12.08 20:14:16 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Update.java. Using fallback presentation compiler.
+2026.12.08 20:14:16 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Use.java
+2026.12.08 20:14:16 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Use.java. Using fallback presentation compiler.
+2026.12.08 20:14:16 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Use.java. Using fallback presentation compiler.
+2026.12.08 20:14:16 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Use.java. Using fallback presentation compiler.
+2026.12.08 20:14:16 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Use.java. Using fallback presentation compiler.
+2026.12.08 20:14:16 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Use.java. Using fallback presentation compiler.
+2026.12.08 20:14:17 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Use.java. Using fallback presentation compiler.
+2026.12.08 20:14:47 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/operations/Use.java. Using fallback presentation compiler.
+2026.12.08 20:14:47 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/BinarySearchTreeIndex.java. Using fallback presentation compiler.
+2026.12.08 20:14:47 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/BinarySearchTreeIndex.java
+2026.12.08 20:14:47 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/BinarySearchTreeIndex.java. Using fallback presentation compiler.
+2026.12.08 20:14:47 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/BinarySearchTreeIndex.java. Using fallback presentation compiler.
+2026.12.08 20:14:47 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/BinarySearchTreeIndex.java. Using fallback presentation compiler.
+2026.12.08 20:14:48 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/BinarySearchTreeIndex.java. Using fallback presentation compiler.
+2026.12.08 20:15:37 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/BinarySearchTreeIndex.java. Using fallback presentation compiler.
+2026.12.08 20:15:38 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java
+2026.12.08 20:15:37 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:15:38 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:15:38 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:15:37 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:15:53 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:18:41 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:19:32 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:19:32 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:19:34 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:19:35 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:19:36 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:19:36 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:19:36 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:19:37 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:19:37 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+Dec 08, 2026 8:19:38 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 2247
+2026.12.08 20:19:37 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:19:39 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:19:39 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:19:39 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+Dec 08, 2026 8:23:38 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace

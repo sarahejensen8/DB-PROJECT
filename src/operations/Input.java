@@ -13,6 +13,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
+/** Runs commands from a file and can redirect their output to another file. */
 public class Input implements Command {
     private final String inputFileName;
     private final String outputFileName;

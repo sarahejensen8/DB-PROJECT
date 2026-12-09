@@ -1,6 +1,6 @@
 package model;
 
-/** Definition of one table column. */
+/** Stores a column's name, data type, and primary-key flag. */
 public class ColumnDefinition {
     public final String name;
     public final String type;

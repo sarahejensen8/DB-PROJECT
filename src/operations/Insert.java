@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** Represents the SQL-like INSERT statement after parsing. */
+/** Adds one parsed row to a table. */
 public class Insert implements Command {
     private final String tableName;
     private final List<Object> values;

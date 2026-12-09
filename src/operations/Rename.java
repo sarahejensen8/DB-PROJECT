@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/** Renames every column in a table. */
 public class Rename implements Command {
     private final String tableName;
     private final List<String> attributeNames;

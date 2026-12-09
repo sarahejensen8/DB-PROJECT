@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/** Changes the assigned columns in rows that match the WHERE conditions. */
 public class Update implements Command {
     private final String tableName;
     private final List<UpdateAssignment> assignments;

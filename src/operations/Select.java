@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/** Runs a SELECT query or aggregate and prints the result as a table. */
 public class Select implements Command {
     private final List<String> tableNames;
     private final List<String> columns;

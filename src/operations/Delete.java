@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/** Runs DELETE for a table, optionally using WHERE conditions. */
 public class Delete implements Command {
     private final String tableName;
     private final List<SelectCondition> conditions;

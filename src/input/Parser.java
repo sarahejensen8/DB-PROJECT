@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** Hand-written recursive-descent parser for the supported starter commands. */
+/** Checks command syntax and creates command objects for the database to run. */
 public class Parser {
     private static final int MAX_STRING_CONSTANT_CHARACTERS = 30;
     private static final int MAX_TEXT_VALUE_CHARACTERS = 100;

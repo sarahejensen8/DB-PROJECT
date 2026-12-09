@@ -12,8 +12,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
-//Handles the table file format: its schema header and encoded tuple records. 
-//THIS WAS INITIALLY IN DATABASE ENGINE !!!! HAD AI MOVE IT TO TABLEFILESTORAGE.JAVA
+/** Reads, writes, and validates table schemas and rows in binary table files. */
 final class TableFileStorage {
     private static final int TABLE_MAGIC = 0x434F5343; // "COSC"
     private static final int TABLE_VERSION = 1;

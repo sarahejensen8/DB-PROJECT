@@ -10,13 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * A small persistent binary search tree from primary-key values to table-file offsets.
- * Keys are written in preorder so loading them in that order rebuilds the same BST.
- */
-
-//TODO: Very AI Generated for times sake, apologies!
-
+/** Stores primary keys and the file position of each matching table row. */
 public final class BinarySearchTreeIndex {
     private static final int FILE_MAGIC = 0x42535449; // "BSTI"
     private static final int FILE_VERSION = 1;
@@ -178,6 +172,7 @@ public final class BinarySearchTreeIndex {
         throw new IOException("Index file has entries but no key type");
     }
 
+    /** One key and the row position saved in the index. */
     public static final class Entry {
         public final Object key;
         public final long recordOffset;
@@ -187,6 +182,7 @@ public final class BinarySearchTreeIndex {
         }
     }
 
+    /** One BST item, with links to smaller and larger keys. */
     private static final class Node {
         private final Object key;
         private final long recordOffset;

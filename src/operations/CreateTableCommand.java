@@ -1,10 +1,10 @@
-//CREATE __ COMMAND
 package operations;
 
 import model.TableSchema;
 import storage.DatabaseEngine;
 import java.io.IOException;
 
+/** Runs CREATE TABLE using the parsed table schema. */
 public class CreateTableCommand implements Command {
     private final TableSchema schema;
     public CreateTableCommand(TableSchema schema) { 

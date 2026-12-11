@@ -567,3 +567,63 @@ WARNING: Unmatched cancel notification for request id 2247
 2026.12.08 20:19:39 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
 Dec 08, 2026 8:23:38 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
 INFO: Unsupported notification method: $/setTrace
+2026.12.08 20:33:01 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:51:49 INFO  Started: Metals version 1.6.9 in folders '/Users/a2155097-016/Desktop/git/DB-PROJECT' for client Visual Studio Code 1.149.0.
+2026.12.08 20:51:49 INFO  Memory monitor started
+2026.12.08 20:51:50 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.12.08 20:51:51 WARN  no build tool detected in workspace '/Users/a2155097-016/Desktop/git/DB-PROJECT'. The most common cause for this problem is that the editor was opened in the wrong working directory, for example if you use sbt then the workspace directory should contain build.sbt. 
+2026.12.08 20:51:51 WARN  Build server is not auto-connectable.
+2026.12.08 20:51:51 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java
+2026.12.08 20:51:53 INFO  time: code lens generation in 2.05s
+2026.12.08 20:51:56 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 20:53:24 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.08 21:16:15 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/DatabaseEngine.java. Using fallback presentation compiler.
+2026.12.09 12:04:22 INFO  Started: Metals version 1.6.9 in folders '/Users/a2155097-016/Desktop/git/DB-PROJECT' for client Visual Studio Code 1.149.0.
+2026.12.09 12:04:22 INFO  Memory monitor started
+2026.12.09 12:04:23 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.12.09 12:04:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java. Using fallback presentation compiler.
+2026.12.09 12:04:23 WARN  no build tool detected in workspace '/Users/a2155097-016/Desktop/git/DB-PROJECT'. The most common cause for this problem is that the editor was opened in the wrong working directory, for example if you use sbt then the workspace directory should contain build.sbt. 
+2026.12.09 12:04:23 WARN  Build server is not auto-connectable.
+2026.12.09 12:04:23 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java
+2026.12.09 12:04:23 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java. Using fallback presentation compiler.
+2026.12.09 12:15:37 INFO  Started: Metals version 1.6.9 in folders '/Users/a2155097-016/Desktop/git/DB-PROJECT' for client Visual Studio Code 1.149.0.
+2026.12.09 12:15:37 INFO  Memory monitor started
+2026.12.09 12:15:37 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.12.09 12:15:37 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java. Using fallback presentation compiler.
+2026.12.09 12:15:38 WARN  no build tool detected in workspace '/Users/a2155097-016/Desktop/git/DB-PROJECT'. The most common cause for this problem is that the editor was opened in the wrong working directory, for example if you use sbt then the workspace directory should contain build.sbt. 
+2026.12.09 12:15:38 WARN  Build server is not auto-connectable.
+2026.12.09 12:15:38 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java
+2026.12.09 12:15:38 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java. Using fallback presentation compiler.
+2026.12.09 12:15:39 INFO  time: code lens generation in 1.05s
+2026.12.09 12:21:09 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java
+2026.12.09 12:21:09 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java. Using fallback presentation compiler.
+2026.12.09 12:21:11 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.09 12:22:08 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java. Using fallback presentation compiler.
+2026.12.09 12:22:40 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/CommandReader.java. Using fallback presentation compiler.
+2026.12.09 12:22:40 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.09 12:22:41 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java
+2026.12.09 12:22:41 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+Dec 09, 2026 12:22:41 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 14
+2026.12.09 12:22:40 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.09 12:22:41 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.09 12:23:19 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.09 12:23:57 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Lexer.java. Using fallback presentation compiler.
+2026.12.09 12:52:57 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Parser.java
+2026.12.09 12:53:09 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/input/Parser.java. Using fallback presentation compiler.
+2026.12.09 12:57:36 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/BinarySearchTreeIndex.java. Using fallback presentation compiler.
+2026.12.09 12:57:36 WARN  no build target for: /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/BinarySearchTreeIndex.java
+Dec 09, 2026 12:57:37 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 33
+2026.12.09 12:57:36 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/BinarySearchTreeIndex.java. Using fallback presentation compiler.
+2026.12.09 12:57:36 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/BinarySearchTreeIndex.java. Using fallback presentation compiler.
+2026.12.09 12:57:37 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/BinarySearchTreeIndex.java. Using fallback presentation compiler.
+2026.12.09 12:59:07 INFO  no build target found for /Users/a2155097-016/Desktop/git/DB-PROJECT/src/storage/BinarySearchTreeIndex.java. Using fallback presentation compiler.
+Dec 09, 2026 5:35:47 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+Dec 09, 2026 6:08:13 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+Dec 10, 2026 11:40:07 AM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+Dec 10, 2026 8:55:28 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace

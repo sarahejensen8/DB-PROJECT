@@ -24,6 +24,14 @@ public class Lexer {
     private void scanToken() {
         char c = source.charAt(current++);
         if (Character.isWhitespace(c)) return;
+        if (c == '/') {
+            while (current < source.length()
+                    && !Character.isWhitespace(source.charAt(current))
+                    && source.charAt(current) != ';') {
+                current++;
+            }
+            add(Token.Kind.WORD); return;
+        }
         if (Character.isLetter(c) || c == '_') {
             while (current < source.length()) {
                 char n = source.charAt(current);

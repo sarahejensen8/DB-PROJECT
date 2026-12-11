@@ -190,7 +190,9 @@ public class Parser {
     private Command parseInput() {
         String inputFileName = expectFileName("input file name");
         String outputFileName = null;
-        if (match("OUTPUT")) outputFileName = expectFileName("output file name");
+        if (match("OUTPUT") || match(">")) {
+            outputFileName = expectFileName("output file name");
+        }
         return new Input(inputFileName, outputFileName);
     }
 

@@ -1,0 +1,131 @@
+Database created: university
+Using database: university
+Table created: x
+Table created: student
+Error: Unknown attribute name: x
+Table: student
+a  TEXT
+Error: Expected KEY
+Error: The attribute list must have 2 names
+Error: Expected 1 values, but received 6
+Error: Float values must have one or two digits after the decimal point
+Error: Unknown attribute name: x
+Error: Unknown attribute name: x
+Error: Unknown attribute name: x
+Error: Unknown attribute name: x
+0 rows deleted.
+0 rows deleted.
+Error: Database does not exist: y
+Error: Expected DATABASE or TABLE after CREATE
+Error: Expected FROM
+Error: Expected FROM
+Error: Expected column name
+Error: Expected column type
+Error: Expected database name
+Error: Expected '('
+Database created: db3
+Using database: db3
+Table created: st
+Table created: prof
+1 row inserted.
+1 row inserted.
+1 row inserted.
+Error: Duplicate primary key: 2
+1 row inserted.
+1 row inserted.
+1 row inserted.
+Error: Duplicate primary key: 4
+1 row inserted.
+1 row inserted.
+Error: Duplicate primary key: 11
+Error: Table does not exist: st2
+Error: Table does not exist: st2
+Error: Table does not exist: st2
+Error: Table does not exist: st2
++---+------+-----+-----+
+| # | name | gpa | ssn |
++---+------+-----+-----+
+| 1 | Abe  | 3.5 | 11  |
+| 2 | C    | 3.0 | 33  |
++---+------+-----+-----+
++---+------+-----+
+| # | name | ssn |
++---+------+-----+
+| 1 | C    | 33  |
++---+------+-----+
++---+------+-----+
+| # | name | ssn |
++---+------+-----+
+| 1 | Abe  | 11  |
+| 2 | B    | 11  |
+| 3 | B    | 33  |
+| 4 | C    | 33  |
++---+------+-----+
++---+------+-----+
+| # | name | ssn |
++---+------+-----+
+| 1 | C    | 33  |
++---+------+-----+
+Error: Table does not exist: student
+Error: Table does not exist: student
+Error: Table does not exist: student
+Table created: third
+1 row inserted.
+1 row inserted.
++---+------+-----+---+
+| # | name | ssn | x |
++---+------+-----+---+
+| 1 | Abe  | 11  | 1 |
++---+------+-----+---+
+1 row deleted.
+1 row deleted.
++---+-----+
+| # | ssn |
++---+-----+
+| 1 | 11  |
++---+-----+
+Nothing found
+Table: prof
+pname  TEXT
+ssn  INTEGER
+Table: prof
+pname  TEXT
+ssn  INTEGER
+Table: st
+id  INTEGER  PRIMARY KEY
+name  TEXT
+gpa  FLOAT
+Table: third
+x  INTEGER
+5 rows updated.
+Error: Table does not exist: student
+0 rows updated.
+0 rows updated.
++---+------+-----+----+
+| # | name | gpa | id |
++---+------+-----+----+
+| 1 | X    | 0.0 | 2  |
+| 2 | X    | 0.0 | 3  |
+| 3 | X    | 0.0 | 4  |
+| 4 | X    | 0.0 | 5  |
+| 5 | X    | 0.0 | 6  |
++---+------+-----+----+
+Table renamed: st
++---+---+-----+
+| # | y | z   |
++---+---+-----+
+| 1 | X | 0.0 |
+| 2 | X | 0.0 |
+| 3 | X | 0.0 |
+| 4 | X | 0.0 |
+| 5 | X | 0.0 |
++---+---+-----+
+Table: st
+x  INTEGER  PRIMARY KEY
+y  TEXT
+z  FLOAT
+Error: Unknown attribute name: gpa
+Error: Unknown attribute name: gpa
+Error: Unknown attribute name: gpa
+Error: Unknown attribute name: id
+Goodbye.

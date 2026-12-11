@@ -1,9 +1,9 @@
 Project by Douaa Goumdi, Amya Reeves, Sarah Jensen
 
 
-# DB Project starter map
+# DB Project Start
 
-This source tree separates the project into the same areas as the team plan.
+Source tree separates the project into groups
 
 ```text
 src/
@@ -49,16 +49,9 @@ java -cp out app.Main
 
 The program creates its `data` directory relative to the process working directory.
 
-## Team ownership suggestion
+## Team ownership 
 
 - **Parser/input:** `src/input/`
 - **Storage/indexes:** `src/storage/` and the table structures in `src/model/`
 - **Query/database operations:** `src/operations/` plus query execution methods coordinated with `DatabaseEngine`
 
-Before adding features, agree on shared method signatures and the record format with the other two contributors. Keep this status list updated as commands are implemented and checked against the assignment test data.
-    - Rename
-    - Let
-    - Describe
-    - Where
-
-We can start with INSERT and SELECT,  then UPDATE and DELETE, then the rest.

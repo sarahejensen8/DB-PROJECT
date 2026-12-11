@@ -1,4 +1,4 @@
-Project my Douaa Goumdi, Amya Reeves, Sarah Jensen
+Project by Douaa Goumdi, Amya Reeves, Sarah Jensen
 
 
 # DB Project starter map
